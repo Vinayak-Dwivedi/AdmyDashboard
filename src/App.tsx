@@ -1,17 +1,12 @@
-import { Routes, Route } from "react-router-dom";
-import Login from "./Components/Login";
-import Users from "./Components/Users";
-import EditUser from "./Components/EditUser";
+import Page from "./Components/Page";
+
+
 
 
 function App() {
   return (
   
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/users" element={<Users />} />
-        <Route path="/edit/:id" element={<EditUser />} />
-      </Routes>
+     <Page></Page>
    
   );
 }

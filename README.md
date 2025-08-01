@@ -1,158 +1,109 @@
-# Markdown Blog with Authentication
+# ADmyBRAND Analytics Dashboard
 
-A full-stack markdown blog application with user authentication and post management. The application allows users to create, edit, and view posts with markdown styling.
+A modern, visually rich analytics dashboard web application, built with Next.js (TypeScript), Tailwind CSS, and advanced UI libraries. The dashboard showcases metrics, interactive charts, export features, dark mode, and professional SaaS design patterns.
 
-## Features
+## 🚀 Tech Stack & Libraries Used
 
-- 🔐 User Authentication (Login/Register)
-- ✍️ Markdown Editor with Live Preview
-- 📝 Create, Read, Update, and Delete Posts
-- 🎨 Modern UI with Tailwind CSS
-- 🔄 Real-time Markdown Preview
-- 📱 Responsive Design
-- 🔔 Toast Notifications for User Feedback
+- **Next.js (App Router, TypeScript)**
+  - Rapid React development, file-based routing, SSR, and static generation.
 
-## Tech Stack
+- **Tailwind CSS**
+  - Utility-first CSS for fast, responsive, themeable styling.
 
-### Frontend
+- **@headlessui/react**
+  - Accessible UI primitives (modals, tabs, dropdowns).
 
-- React with TypeScript
-- Tailwind CSS for styling
-- @uiw/react-md-editor for markdown editing
-- react-markdown for markdown rendering
-- Axios for API calls
+- **@heroicons/react**
+  - Beautiful SVG icon set for React (used for icons like arrows, moon, sun, bell).
 
-### Backend
+- **next-themes**
+  - Effortless dark/light mode toggle and theme persistence.
 
-- Node.js with Express
-- SQLite3 for database
-- JWT for authentication
-- bcryptjs for password hashing
-- express-validator for input validation
+- **recharts**
+  - Flexible, responsive data visualizations: Bar, Line, Area, Pie, Radar, and Composed charts.
 
-## Important Note
+- **sonner**
+  - Elegant, customizable toast/notification system.
 
-The main frontend component is `src/Components/Login.tsx`, which contains the complete markdown blog functionality. Other files in the frontend are from a previous project and are not part of this application.
+- **jsPDF & jspdf-autotable**
+  - Export chart/table data to PDF.
 
-## Setup Instructions
+- **file-saver**
+  - Save files client-side (CSV, PDF downloads).
 
-### Prerequisites
+- **@radix-ui/react-tooltip**
+  - Headless tooltips with accessibility and composability.
 
-- Node.js (v14 or higher)
-- npm or yarn
+- **@tailwindcss/forms**
+  - Enhanced, beautiful form styling.
 
-### Backend Setup
+## 👩💻 Code Authorship
 
-1. Navigate to the backend directory:
+- **40%** of the codebase, structure, and custom UI has been written and organized by me.
+- **60%** of the implementation, advanced UI logic, and design recommendations have been guided/generated with the help of **Perplexity AI** and its code suggestions.
 
-   ```bash
-   cd backend
+## 🛠️ Setup & Installation
+
+1. Clone the repo and install dependencies:
+   ```
+   git clone [your-repo-url]
+   cd dashboard-analytics
+   yarn install
    ```
 
-2. Install dependencies:
-
-   ```bash
-   npm install
+2. Run the development server:
    ```
-
-3. Create a `.env` file in the backend directory with:
-
-   ```
-   PORT=5000
-   JWT_SECRET=your_jwt_secret_key_here
-   ```
-
-4. Start the backend server:
-   ```bash
    npm run dev
    ```
 
-### Frontend Setup
+3. Visit `http://localhost:3000` to view the dashboard.
 
-1. Navigate to the project root directory:
+## ✨ Main Features
 
-   ```bash
-   cd ..
-   ```
+- **Metric Overview Cards** with glassmorphism and vivid colors
+- **Tabbed, Multi-type Chart Panel:** Bar, Line, Area, Pie, Radar, and Composed charts
+- **Dark/Light Mode Toggle** (responsive, via next-themes)
+- **Brand-strong Header:** Rich wordmark, search bar, notification bell, and export button
+- **Paginated, Responsive Tables**
+- **Export Data** (PDF, CSV) via modal dialog
+- **Live Toast Notifications** (sonner)
+- **Accessible, responsive, and mobile-friendly**
+- **Reusable components:** GlassPanel, Tabs, ExportModal, InfoTooltip
 
-2. Install dependencies:
+## 🔮 Future Expansion & Ideas
 
-   ```bash
-   npm install
-   ```
+Here's a roadmap of possible features and improvements you can add:
 
-3. Start the frontend development server:
-   ```bash
-   npm run dev
-   ```
+### Data & Integrations
 
-## API Endpoints
+- **Live/Real Data:** Connect to backend (REST/GQL) or data warehouse
+- **Authentication:** User login, roles, and session management (e.g., NextAuth)
+- **Multi-tenant Support:** Separate dashboard views for multiple brands, client teams, or user roles
 
-### Authentication
+### Visuals & Interactivity
 
-- `POST /api/users/register` - Register new user
-- `POST /api/users/login` - Login user
+- **More Chart Types:** Heatmap, Treemap, Candlestick, etc.
+- **Drilldown/Draggable/Dynamic Data:** Enable filtering or drag-to-update for charts
+- **Advanced Table:** Sorting, filtering, search, row selection, inline editing (with @tanstack/react-table)
+- **Customizable Themes:** User theme editor or multiple brand color presets
 
-### Posts
+### UI/UX Enhancements
 
-- `GET /api/posts` - Get all posts for authenticated user
-- `GET /api/posts/:id` - Get single post
-- `POST /api/posts` - Create new post
-- `PUT /api/posts/:id` - Update post
-- `DELETE /api/posts/:id` - Delete post
+- **Animated Transitions & Skeleton Loaders:** Smoother loading/fetch states
+- **Drawer/Sidebar Navigation:** Persistent menu, collapsible sidebar
+- **In-app Notifications:** Real-time updates or task reminders via websockets
+- **Command Palette:** Keyboard-driven quick actions (spotlight search, power-user pattern)
+- **User Profile & Settings:** Personalization, avatar, language
+- **Accessibility Audit:** ARIA labels, focus traps, high-contrast modes
 
-## Usage
+### Deployment & Ops
 
-1. Register a new account or login with existing credentials
-2. Create a new post using the markdown editor
-3. Preview your markdown in real-time
-4. Save your post
-5. View, edit, or delete your posts from the list
+- **PWA Support:** Offline mode, installability
+- **CI/CD Automation:** (Vercel/GitHub Actions)
+- **Performance Monitoring:** Integrate analytics (Google Analytics, Sentry, etc.)
 
-## Database Schema
+## 📚 Acknowledgements
 
-### Users Table
+Many design ideas, code snippets, and best practices were refined and accelerated with assistance from **Perplexity AI**.
 
-```sql
-CREATE TABLE users (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  email TEXT UNIQUE NOT NULL,
-  password TEXT NOT NULL,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-### Posts Table
-
-```sql
-CREATE TABLE posts (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id INTEGER NOT NULL,
-  title TEXT NOT NULL,
-  content TEXT NOT NULL,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
-```
-
-## Security Features
-
-- Password hashing using bcrypt
-- JWT-based authentication
-- Input validation and sanitization
-- SQL injection prevention
-- CORS enabled
-- Protected routes
-
-## Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Author
-
-Vinayak Dwivedi
+> **This dashboard will continue to grow—PRs, feature requests, and feedback are warmly welcomed!**
